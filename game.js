@@ -574,7 +574,12 @@ window.addEventListener('keydown', e => {
   if (e.code === 'ArrowLeft' || e.code === 'KeyA') keyDir = -1;
   if (e.code === 'ArrowRight' || e.code === 'KeyD') keyDir = 1;
   if (e.code === 'Space' || e.code === 'ArrowUp') { fireHeld = true; if (mode === 'play') shoot(); e.preventDefault(); }
-  if (e.code === 'KeyP' || e.code === 'Escape') { if (mode === 'play') pauseGame(); else if (mode === 'pause') resumeGame(); }
+    if (e.code === 'Escape') {
+    if (!$('scr-shop').classList.contains('hidden')) closeShop();
+    else if (!$('scr-rules').classList.contains('hidden')) closeRules();
+    else if (mode === 'play') pauseGame(); else if (mode === 'pause') resumeGame();
+  }
+  if (e.code === 'KeyP') { if (mode === 'play') pauseGame(); else if (mode === 'pause') resumeGame(); }
   if (e.code === 'KeyM') setSound(!DB.sound);
   if (e.code === 'Enter' && mode === 'menu') startRun();
 });
