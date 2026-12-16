@@ -1056,7 +1056,13 @@ function buildShop() {
     drawPreview(cvs, shopTab, item.id);
   });
 }
-function openShop(from) { shopReturn = from; buildShop(); showScreen('scr-shop'); AU.play('ui'); }
+function openShop(from) {
+  shopReturn = from;
+  $('btn-shop-back').textContent = from === 'scr-over' ? '← К результатам' : '← В меню';
+  buildShop(); showScreen('scr-shop'); AU.play('ui');
+}
+function closeShop() { showScreen(shopReturn); if (shopReturn === 'scr-menu') updateMenuStats(); AU.play('ui'); }
+function closeRules() { showScreen('scr-menu'); updateMenuStats(); AU.play('ui'); }
 
 /* правила */
 function buildRules() {
