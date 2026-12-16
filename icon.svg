@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#FBF7EE"/>
+  <rect x="14" y="14" width="484" height="484" rx="84" fill="none" stroke="#4A4440" stroke-width="10"/>
+  <path d="M96 400 Q256 460 416 400 Q420 372 400 366 L376 380 L352 366 L328 380 L304 366 L280 380 L256 366 L232 380 L208 366 L184 380 L160 366 L136 380 L112 366 Q92 372 96 400Z" fill="#FFF6E3" stroke="#8A7A66" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M150 250 Q140 210 175 220 Q185 180 230 155 Q280 130 330 145 Q375 160 390 205 Q398 235 380 260 Q355 295 300 310 Q240 322 195 305 Q160 292 150 270 Q130 268 128 252 Q136 244 150 250Z" fill="#E8E4DC" stroke="#6B645C" stroke-width="11" stroke-linejoin="round"/>
+  <ellipse cx="255" cy="272" rx="62" ry="30" fill="#FFFDF6" opacity=".7"/>
+  <circle cx="322" cy="205" r="13" fill="#2A2438"/>
+  <circle cx="326" cy="200" r="4.5" fill="#FFFDF6"/>
+  <path d="M372 224 L392 232 L376 244Z" fill="#E29AA4" stroke="#C98A94" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M348 252 Q360 260 372 252" fill="none" stroke="#6B645C" stroke-width="7" stroke-linecap="round"/>
+  <path d="M362 236 L404 226 M364 246 L408 248 M362 256 L402 268" stroke="#6B645C" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="336" cy="242" r="15" fill="#E29AA4" opacity=".35"/>
+  <text x="256" y="110" font-family="Comic Sans MS,cursive" font-size="64" font-weight="bold" fill="#D96C5F" text-anchor="middle" transform="rotate(-3 256 110)">67</text>
+</svg>
