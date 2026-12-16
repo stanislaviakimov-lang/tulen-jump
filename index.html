@@ -112,29 +112,37 @@
     <!-- МАГАЗИН -->
     <section id="scr-shop" class="screen sheet hidden">
       <header class="sheet-head">
+        <button id="btn-shop-close" class="btn back-btn">← Назад</button>
         <div class="sheet-title">МАГАЗИН</div>
-        <div class="chip big">мемкоины: <b id="shop-wallet">0</b></div>
-        <button id="btn-shop-close" class="icon-btn" aria-label="Закрыть">
-          <svg viewBox="0 0 24 24" class="ic"><path d="M6 6l12 12M18 6L6 18" stroke="#4A4440" stroke-width="3" stroke-linecap="round"/></svg>
-        </button>
       </header>
+      <div class="wallet-bar">
+        <div class="chip big">
+          <svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="12" r="9" fill="#FFF6E3" stroke="#8A7A66" stroke-width="2"/><path d="M8 10l2-4 2 3 2-3 2 4" fill="none" stroke="#D96C5F" stroke-width="1.6" stroke-linecap="round"/><circle cx="9.5" cy="13" r="1" fill="#4A4440"/><circle cx="14.5" cy="13" r="1" fill="#4A4440"/></svg>
+          мемкоины: <b id="shop-wallet">0</b>
+        </div>
+        <span class="wallet-hint">покупка применяется сразу</span>
+      </div>
       <nav class="tabs">
         <button class="tab active" data-t="seals">Тюлени</button>
         <button class="tab" data-t="bgs">Фоны</button>
         <button class="tab" data-t="plats">Пельмени</button>
       </nav>
       <div id="shop-grid" class="grid scroll"></div>
+      <footer class="sheet-foot">
+        <button id="btn-shop-back" class="btn primary wide">← В меню</button>
+      </footer>
     </section>
 
     <!-- ПРАВИЛА -->
     <section id="scr-rules" class="screen sheet hidden">
       <header class="sheet-head">
+        <button id="btn-rules-close" class="btn back-btn">← Назад</button>
         <div class="sheet-title">КАК ИГРАТЬ</div>
-        <button id="btn-rules-close" class="icon-btn" aria-label="Закрыть">
-          <svg viewBox="0 0 24 24" class="ic"><path d="M6 6l12 12M18 6L6 18" stroke="#4A4440" stroke-width="3" stroke-linecap="round"/></svg>
-        </button>
       </header>
       <div id="rules-body" class="scroll rules"></div>
+      <footer class="sheet-foot">
+        <button id="btn-rules-back" class="btn wide">← В меню</button>
+      </footer>
     </section>
   </div>
 </div>
