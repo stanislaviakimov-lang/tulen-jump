@@ -1,4 +1,4 @@
-const V = 'tulen-jump-v1';
+const V = 'tulen-jump-v2';
 const CORE = ['./', './index.html', './style.css', './game.js', './manifest.json', './icon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
