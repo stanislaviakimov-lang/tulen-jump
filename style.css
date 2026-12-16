@@ -1,0 +1,189 @@
+/* ═══ Тюлень-Джамп · бумага и цветные карандаши ═══ */
+:root{
+  --paper:#FBF7EE; --paper2:#F2EBDB; --cream:#FFFDF6;
+  --ink:#4A4440; --ink-soft:#8A8178;
+  --red:#D96C5F; --red-deep:#C24B3F; --danger:#D9483B;
+  --blue:#5B7DB1; --cyan:#7FD4E8; --green:#7FA86B; --ok:#6FA05C;
+  --amber:#E0A63C; --pink:#E29AA4; --purple:#9B8AC4;
+  --shadow:3px 4px 0 rgba(74,68,64,.14);
+  --r:16px 18px 15px 19px / 18px 15px 19px 16px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:'Neucha','Comic Sans MS',cursive,sans-serif;
+  background:var(--paper2);color:var(--ink);
+  user-select:none;-webkit-user-select:none;touch-action:none;
+}
+/* бумажное зерно поверх всего */
+body::after{
+  content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+#page{
+  height:100vh;height:100dvh;display:flex;justify-content:center;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(226,154,164,.14), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(91,125,177,.12), transparent 40%),
+    var(--paper2);
+}
+#stage{
+  position:relative;width:100%;max-width:500px;height:100%;
+  background:var(--paper);overflow:hidden;touch-action:none;
+}
+@media(min-width:540px){
+  #stage{border-left:2px solid var(--ink);border-right:2px solid var(--ink);
+    box-shadow:0 0 0 6px var(--cream),0 0 40px rgba(74,68,64,.18)}
+}
+#game{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hidden{display:none!important}
+.ic{width:22px;height:22px;display:block}
+
+/* ── HUD ── */
+#hud{position:absolute;top:calc(10px + env(safe-area-inset-top));left:14px;right:14px;
+  display:flex;justify-content:space-between;align-items:flex-start;z-index:20;pointer-events:none}
+#hud-m{font-size:34px;line-height:1;color:var(--ink);text-shadow:2px 2px 0 var(--cream)}
+#hud-score{font-size:16px;color:var(--ink-soft)}
+#hud-coins{pointer-events:none;margin-top:44px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--cream);
+  border:2px solid var(--ink);border-radius:12px 14px 11px 15px;padding:4px 10px;
+  font-size:16px;box-shadow:var(--shadow)}
+.chip .ic{width:20px;height:20px}
+.chip.big{font-size:17px;padding:6px 12px}
+.chip b{color:var(--red-deep)}
+
+#topbar{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;
+  display:flex;gap:8px;z-index:50}
+.icon-btn{width:42px;height:42px;display:grid;place-items:center;cursor:pointer;
+  background:var(--cream);border:2px solid var(--ink);border-radius:var(--r);
+  box-shadow:var(--shadow);transition:transform .12s}
+.icon-btn:active{transform:translate(2px,3px);box-shadow:1px 1px 0 rgba(74,68,64,.14)}
+
+#btn-fire{position:absolute;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));
+  width:76px;height:76px;border-radius:50% 46% 50% 48%;cursor:pointer;z-index:30;
+  background:var(--cream);border:3px solid var(--blue);box-shadow:var(--shadow);
+  display:grid;place-items:center;transition:transform .1s}
+#btn-fire svg{width:46px;height:46px}
+#btn-fire:active{transform:scale(.9);background:#EAF4FA}
+
+#hints{position:absolute;left:0;right:0;bottom:calc(110px + env(safe-area-inset-bottom));
+  display:flex;justify-content:space-between;padding:0 18px;z-index:15;
+  pointer-events:none;color:var(--ink-soft);font-size:17px;opacity:.85;
+  animation:hintPulse 1.6s ease-in-out infinite}
+@keyframes hintPulse{50%{opacity:.35}}
+
+#banner{position:absolute;top:22%;left:50%;transform:translateX(-50%);z-index:35;
+  background:var(--cream);border:3px solid var(--danger);color:var(--danger);
+  border-radius:var(--r);padding:10px 20px;font-size:22px;white-space:nowrap;
+  box-shadow:var(--shadow);animation:bannerIn .3s cubic-bezier(.2,1.6,.4,1)}
+#banner.info{border-color:var(--blue);color:var(--blue)}
+#banner.good{border-color:var(--ok);color:var(--ok)}
+@keyframes bannerIn{from{transform:translateX(-50%) scale(.6);opacity:0}}
+
+#toasts{position:absolute;top:calc(64px + env(safe-area-inset-top));left:50%;
+  transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;
+  gap:8px;align-items:center;pointer-events:none}
+.toast{background:var(--cream);border:2px solid var(--ink);border-radius:var(--r);
+  padding:7px 16px;font-size:16px;box-shadow:var(--shadow);white-space:nowrap;
+  animation:toastIn .25s cubic-bezier(.2,1.5,.4,1)}
+.toast.good{border-color:var(--ok);color:var(--ok)}
+.toast.bad{border-color:var(--danger);color:var(--danger)}
+@keyframes toastIn{from{transform:translateY(-14px) scale(.8);opacity:0}}
+
+/* ── Экраны ── */
+.screen{position:absolute;inset:0;z-index:40;display:flex;align-items:center;
+  justify-content:center;padding:18px;background:rgba(251,247,238,.82);
+  backdrop-filter:blur(2px);animation:scrIn .28s ease}
+@keyframes scrIn{from{opacity:0}}
+.panel{background:var(--cream);border:3px solid var(--ink);border-radius:22px 24px 20px 26px;
+  box-shadow:6px 8px 0 rgba(74,68,64,.16);padding:22px 20px;width:100%;max-width:360px;
+  display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;
+  animation:panelIn .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes panelIn{from{transform:translateY(22px) scale(.94);opacity:0}}
+.menu-panel{gap:10px}
+.logo{display:flex;flex-direction:column;line-height:.95}
+.logo .l1{font-size:52px;letter-spacing:2px;transform:rotate(-1.6deg)}
+.logo .l2{font-size:40px;color:var(--red);transform:rotate(1.2deg);
+  text-shadow:2px 2px 0 rgba(91,125,177,.25)}
+.tagline{color:var(--ink-soft);font-size:16px;margin-top:-4px}
+#menu-seal{margin:-4px 0 -8px}
+#menu-seal-name{font-size:17px;color:var(--blue)}
+.menu-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.diff-row{display:flex;gap:6px}
+.diff-chip{font-family:inherit;font-size:15px;padding:5px 12px;cursor:pointer;
+  background:var(--paper);border:2px solid var(--ink-soft);color:var(--ink-soft);
+  border-radius:11px 13px 10px 14px;transition:all .15s}
+.diff-chip.active{border-color:var(--red);color:var(--red-deep);background:#FBEDEA;
+  transform:rotate(-1deg)}
+.btn{font-family:inherit;font-size:19px;color:var(--ink);cursor:pointer;
+  background:var(--paper);border:2.5px solid var(--ink);border-radius:var(--r);
+  padding:10px 18px;box-shadow:var(--shadow);transition:transform .12s;min-width:120px}
+.btn:active{transform:translate(2px,3px);box-shadow:1px 1px 0 rgba(74,68,64,.14)}
+.btn.primary{background:var(--red);border-color:var(--red-deep);color:var(--cream);
+  text-shadow:1px 1px 0 rgba(0,0,0,.15)}
+.btn.xl{font-size:26px;padding:13px 30px;width:100%}
+.btn.wide{width:100%}
+.btn-row{display:flex;gap:10px;width:100%}
+.btn-row .btn{flex:1;min-width:0}
+.foot{font-size:13px;color:var(--ink-soft)}
+.over-title{font-size:56px;color:var(--red);transform:rotate(-2deg);line-height:1}
+.over-title.small{font-size:40px;color:var(--ink)}
+.over-cause{font-size:18px;color:var(--ink-soft);margin-top:-6px}
+.record{font-size:20px;color:var(--amber);animation:recPulse 1s ease-in-out infinite}
+@keyframes recPulse{50%{transform:scale(1.08) rotate(-1deg)}}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.stat{background:var(--paper);border:2px solid var(--ink);border-radius:12px 14px 11px 15px;
+  padding:8px}
+.stat span{font-size:26px;display:block}
+.stat label{font-size:13px;color:var(--ink-soft)}
+.stat.coin span{color:var(--ok)}
+
+/* ── Листы (магазин/правила) ── */
+.sheet{flex-direction:column;align-items:stretch;justify-content:flex-start;
+  padding:0;background:var(--paper)}
+.sheet-head{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 10px;
+  border-bottom:2px dashed var(--ink-soft)}
+.sheet-title{font-size:28px;flex:1;transform:rotate(-1deg)}
+.tabs{display:flex;gap:4px;padding:10px 14px 0}
+.tab{flex:1;font-family:inherit;font-size:18px;padding:8px 4px;cursor:pointer;
+  background:none;border:none;color:var(--ink-soft);border-bottom:3px solid transparent;
+  transition:all .15s}
+.tab.active{color:var(--red-deep);border-bottom-color:var(--red);transform:rotate(-.6deg)}
+.grid{flex:1;overflow-y:auto;padding:14px;display:grid;
+  grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.card{background:var(--cream);border:2.5px solid var(--ink);border-radius:16px 18px 15px 19px;
+  box-shadow:var(--shadow);padding:10px;display:flex;flex-direction:column;
+  align-items:center;gap:6px;animation:cardIn .3s ease backwards}
+.card:nth-child(odd){transform:rotate(-.5deg)}
+.card:nth-child(even){transform:rotate(.5deg)}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}}
+.card canvas{width:100%;height:84px;display:block}
+.card .name{font-size:17px;line-height:1.1}
+.card .flavor{font-size:12.5px;color:var(--ink-soft);line-height:1.15;min-height:28px}
+.card .price{font-size:15px;color:var(--amber);display:flex;align-items:center;gap:4px}
+.card .price svg{width:16px;height:16px}
+.card .btn{font-size:15px;padding:6px 10px;width:100%;min-width:0}
+.card .btn.owned{border-color:var(--blue);color:var(--blue)}
+.card .btn.equipped{border-color:var(--ok);color:var(--ok);background:#EFF5EA;cursor:default}
+.card .btn:disabled{opacity:.55;cursor:not-allowed}
+.card .btn.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+
+.rules{flex:1;overflow-y:auto;padding:14px 16px calc(20px + env(safe-area-inset-bottom))}
+.rules h3{font-size:22px;color:var(--red-deep);margin:14px 0 6px;transform:rotate(-.6deg)}
+.rules h3:first-child{margin-top:0}
+.rules p{font-size:16px;line-height:1.35;margin-bottom:6px}
+.lg-row{display:flex;align-items:center;gap:10px;padding:5px 0;
+  border-bottom:1px dashed rgba(138,129,120,.35)}
+.lg-row canvas{width:52px;height:44px;flex:none}
+.lg-row .t{font-size:15.5px;line-height:1.2}
+.lg-row .t b{color:var(--blue)}
+.lg-row .val{margin-left:auto;font-size:17px;color:var(--amber);white-space:nowrap}
+
+/* ── Карандашные скроллбары ── */
+.scroll{scrollbar-width:thin;scrollbar-color:var(--blue) var(--paper2)}
+.scroll::-webkit-scrollbar{width:10px}
+.scroll::-webkit-scrollbar-track{background:var(--paper2);border-radius:8px}
+.scroll::-webkit-scrollbar-thumb{background:var(--blue);border-radius:8px;
+  border:2px solid var(--paper2)}
+.scroll::-webkit-scrollbar-thumb:hover{background:var(--red)}
