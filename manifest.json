@@ -1,0 +1,16 @@
+{
+  "name": "Тюлень-Джамп: пельмени и мемы",
+  "short_name": "Тюлень-Джамп",
+  "description": "Карандашный платформер: тюлень-мем прыгает по пельменям, собирает мемы и отстреливается от Годзиллы.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF7EE",
+  "theme_color": "#FBF7EE",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
